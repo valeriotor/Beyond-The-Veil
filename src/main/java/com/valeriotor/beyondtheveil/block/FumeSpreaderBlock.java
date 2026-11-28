@@ -57,6 +57,9 @@ public class FumeSpreaderBlock extends Block implements EntityBlock {
         }
         if(player.isShiftKeyDown() && state.getValue(FULL)) {
             level.setBlock(pos, state.setValue(FULL, false), 3);
+            if (level.getBlockEntity(pos) instanceof FumeSpreaderBE be) {
+                be.setStoredMemory(null);
+            }
             return InteractionResult.SUCCESS;
         } else if(!player.isShiftKeyDown()){
             ItemStack stack = player.getItemInHand(hand);
