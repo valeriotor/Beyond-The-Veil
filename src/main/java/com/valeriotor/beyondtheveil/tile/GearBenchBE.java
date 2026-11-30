@@ -119,7 +119,7 @@ public class GearBenchBE extends BlockEntity implements CraftingContainer {
             }
             return lazyInputItemHandler.cast();
         }
-        return super.getCapability(cap);
+        return super.getCapability(cap, side);
     }
 
     @Override

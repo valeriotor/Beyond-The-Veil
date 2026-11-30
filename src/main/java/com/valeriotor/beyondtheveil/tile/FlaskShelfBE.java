@@ -346,7 +346,7 @@ public class FlaskShelfBE extends BlockEntity {
         if (cap == ForgeCapabilities.ITEM_HANDLER) {
             return stackHolder.cast();
         }
-        return super.getCapability(cap);
+        return super.getCapability(cap, facing);
     }
 
     @Override
