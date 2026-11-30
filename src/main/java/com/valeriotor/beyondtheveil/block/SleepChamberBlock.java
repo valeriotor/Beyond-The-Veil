@@ -132,7 +132,8 @@ public class SleepChamberBlock extends Block {
     }
 
     public Player getPlayerInside(Level w, BlockPos pos) {
-        List<Player> ps = w.getEntitiesOfClass(Player.class, new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1));
+        double delta = 0.3;
+        List<Player> ps = w.getEntitiesOfClass(Player.class, new AABB(pos.getX() + delta, pos.getY(), pos.getZ() + delta, pos.getX() + 1 - delta, pos.getY() + 1, pos.getZ() + 1 - delta));
         for(Player p : ps) {
             return p;
         }
