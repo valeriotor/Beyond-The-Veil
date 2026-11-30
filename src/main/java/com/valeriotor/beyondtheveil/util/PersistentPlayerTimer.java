@@ -35,8 +35,9 @@ public enum PersistentPlayerTimer {
     }), List.of(), List.of((p, t) -> {
         String time = t.getAdditionalData("time");
         if (StringUtils.isNumeric(time) && p instanceof ServerPlayer sp && sp.getServer() != null) {
-            int firstTime = Integer.parseInt(time) % 24000;
-            return sp.getServer().overworld().getDayTime() % 24000 < firstTime;
+            int firstTime = Integer.parseInt(time);
+            long dayTime = sp.getServer().overworld().getDayTime();
+            return dayTime % 24000 < firstTime % 24000 || dayTime > firstTime + 24000;
         }
         return false;
     })),
