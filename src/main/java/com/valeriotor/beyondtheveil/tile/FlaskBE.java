@@ -39,6 +39,7 @@ public class FlaskBE extends BlockEntity {
 
     private FluidTank tank;
     private final LazyOptional<IFluidHandler> holder = LazyOptional.of(() -> tank);
+
     public static ItemStackHandler createStackHandler(FlaskBlock.FlaskShape size) {
         return new FlaskStackHandler(size);
     }
@@ -111,6 +112,26 @@ public class FlaskBE extends BlockEntity {
                 }
                 return InteractionResult.SUCCESS;
             }
+        } else if (itemStack.getItem() == Registration.FORCEPS.get()) {
+            if (!pLevel.isClientSide) {
+                CompoundTag forcepsTag = itemStack.getOrCreateTag();
+                if (!forcepsTag.contains("contained")) {
+                    ItemStack extracted = stackHandler.extractItem(0, 1, true);
+                    if (!extracted.isEmpty()) {
+                        forcepsTag.put("contained", stackHandler.extractItem(0, 1, false).serializeNBT());
+                        updateClient();
+                    }
+                } else {
+                    ItemStack toInsert = ItemStack.of(forcepsTag.getCompound("contained"));
+                    if (stackHandler.insertItem(0, toInsert, true).isEmpty()) {
+                        stackHandler.insertItem(0, toInsert, false);
+                        forcepsTag.remove("contained");
+                        updateClient();
+                    }
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.SUCCESS;
         } else if (itemStack.getItem() instanceof SurgeryIngredient) {
             if (!pLevel.isClientSide) {
                 pPlayer.setItemInHand(pHand, stackHandler.insertItem(0, itemStack, false));
@@ -133,6 +154,13 @@ public class FlaskBE extends BlockEntity {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.FAIL;
+    }
+
+    private void updateClient() {
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
     }
 
     @Override
