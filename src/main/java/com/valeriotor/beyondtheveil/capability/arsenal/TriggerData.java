@@ -1,5 +1,6 @@
 package com.valeriotor.beyondtheveil.capability.arsenal;
 
+import com.valeriotor.beyondtheveil.entity.WeeperEntity;
 import com.valeriotor.beyondtheveil.surgery.arsenal.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -26,7 +27,10 @@ public class TriggerData {
     private DyeColor mutex = null;
 
     public List<LivingEntity> getPotentialTargets(LivingEntity triggerableEntity) {
-        TargetingType type = targetType == null ? TargetingType.HOSTILE_NEARBY : targetType;
+        TargetingType type = targetType == null ? (triggerableEntity instanceof WeeperEntity ? null : TargetingType.HOSTILE_NEARBY) : targetType;
+        if (type == null) {
+            return List.of();
+        }
         if (type.isRestricted()) {
             return restrictedTargets.stream().map(uuid -> fromUUID((ServerLevel) triggerableEntity.level(), uuid)).toList();
         }
@@ -34,7 +38,10 @@ public class TriggerData {
     }
 
     public List<LivingEntity> getTriggerers(LivingEntity triggerableEntity) {
-        TargetingType type = triggerType == null ? (targetType == null ? TargetingType.HOSTILE_NEARBY : targetType) : triggerType;
+        TargetingType type = triggerType == null ? (targetType == null ? (triggerableEntity instanceof WeeperEntity ? null : TargetingType.HOSTILE_NEARBY) : targetType) : triggerType;
+        if (type == null) {
+            return List.of();
+        }
         if (type.isRestricted()) {
             return restrictedTriggerers.stream().map(uuid -> fromUUID((ServerLevel) triggerableEntity.level(), uuid)).toList();
         }
