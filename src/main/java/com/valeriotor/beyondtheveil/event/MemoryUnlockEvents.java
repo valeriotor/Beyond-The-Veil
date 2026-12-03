@@ -29,7 +29,7 @@ public class MemoryUnlockEvents {
     @SubscribeEvent
     public static void babyEntitySpawnEvent(BabyEntitySpawnEvent event) {
         Player player = event.getCausedByPlayer();
-        if (player instanceof ServerPlayer sp) {
+        if (player instanceof ServerPlayer sp && communed(sp)) {
             Memory.ANIMAL.unlock(sp);
         }
     }
