@@ -51,6 +51,9 @@ public class DrinkItem extends Item {
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pEntityLiving) {
         ItemStack itemstack = super.finishUsingItem(pStack, pLevel, pEntityLiving);
+        if (true) {
+            return itemstack;
+        }
         return pEntityLiving instanceof Player && ((Player)pEntityLiving).getAbilities().instabuild ? itemstack : new ItemStack(Items.BOWL);
     }
 
