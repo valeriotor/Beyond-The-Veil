@@ -152,7 +152,7 @@ public class AnimationRegistry {
 
 
     private static AnimationTemplate registerAnimation(String name, boolean client, int id) {
-        AnimationTemplate anim = client ? DistExecutor.unsafeCallWhenOn(Dist.CLIENT, () -> () -> AnimationTemplateClient.makeAnimationTemplate(name, id)) : new AnimationTemplate.AnimationTemplateServer();
+        AnimationTemplate anim = client ? DistExecutor.unsafeCallWhenOn(Dist.CLIENT, () -> () -> AnimationTemplateClient.makeAnimationTemplate(name, id)) : new AnimationTemplate.AnimationTemplateServer(name, id);
         animations.add(anim);
         animationsByName.put(name, anim);
         return anim;

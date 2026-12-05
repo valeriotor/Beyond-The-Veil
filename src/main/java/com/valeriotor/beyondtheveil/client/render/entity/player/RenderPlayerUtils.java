@@ -29,14 +29,15 @@ import net.minecraft.world.level.GameType;
 public class RenderPlayerUtils {
 
     public static void renderArms(PoseStack pPoseStack, Camera pActiveRenderInfo, float pPartialTicks, MultiBufferSource.BufferSource source) {
+        ClientData.getInstance().toggleThirdPersonAnimations(true);
         if (ClientData.getInstance().getFirstPersonAnimations().isEmpty() || Minecraft.getInstance().player == null) {
             return;
         }
-        ClientData.getInstance().toggleThirdPersonAnimations(false);
         CrossSync crossSync = CrossSyncHolder.getCrossSync(Minecraft.getInstance().player);
         if (crossSync != null && crossSync.getTransformation() != null) {
             return;
         }
+        ClientData.getInstance().toggleThirdPersonAnimations(false);
         RenderSystem.clear(256, Minecraft.ON_OSX);
         Minecraft mc = Minecraft.getInstance();
         GameRenderer gr = mc.gameRenderer;
