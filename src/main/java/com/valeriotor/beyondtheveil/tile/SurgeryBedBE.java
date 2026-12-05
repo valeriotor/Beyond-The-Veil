@@ -33,7 +33,7 @@ public class SurgeryBedBE extends SurgicalBE {
         }
         if (level.isClientSide)
             return true;
-        if (getEntityData() != null) {
+        if (getPatientStatus() != null) {
             if (p.isShiftKeyDown() && p.getItemInHand(hand).isEmpty()) {
                 PatientStatus patientStatus = getPatientStatus();
                 SurgicalLocation exposedLocation = patientStatus.getExposedLocation();
