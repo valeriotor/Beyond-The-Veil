@@ -41,7 +41,6 @@ public class BTVSounds {
     public static final RegistryObject<SoundEvent> DAGON_THUMP = registerSound("dagon_thump");
     public static final RegistryObject<SoundEvent> KILL_KEEPER = registerSound("kill_keeper");
     public static final RegistryObject<SoundEvent> KILL_CULTIST = registerSound("kill_cultist");
-    public static final RegistryObject<SoundEvent> SHOREMAN_CULTIST_TENSION = registerSound("shoreman_cultist_tension");
     public static final RegistryObject<SoundEvent> KEEPER_SUFFOCATE = registerSound("keeper_suffocate");
     public static final RegistryObject<SoundEvent> ACTIVATE = registerSound("activate");
     public static final RegistryObject<SoundEvent> DEACTIVATE = registerSound("deactivate");
