@@ -2,6 +2,7 @@ package com.valeriotor.beyondtheveil.client.reminiscence;
 
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.valeriotor.beyondtheveil.client.ClientUtil;
 import com.valeriotor.beyondtheveil.client.KeyBindings;
 import com.valeriotor.beyondtheveil.client.event.RenderEvents;
 import com.valeriotor.beyondtheveil.client.gui.elements.ShortcutHint;
@@ -33,7 +34,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 
 public abstract class ReminiscenceClient {
 
@@ -121,6 +125,9 @@ public abstract class ReminiscenceClient {
             }
         } else if (reminiscences.size() > 0) {
             reminiscences.get(selectedReminiscence).tick();
+            if (reminiscences.get(selectedReminiscence) instanceof SoundReminiscenceClient) {
+                ClientUtil.stopMusic();
+            }
         }
     }
 

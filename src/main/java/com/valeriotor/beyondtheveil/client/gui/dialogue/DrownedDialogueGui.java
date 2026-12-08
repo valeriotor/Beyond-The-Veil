@@ -3,11 +3,13 @@ package com.valeriotor.beyondtheveil.client.gui.dialogue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.valeriotor.beyondtheveil.capability.PlayerData;
 import com.valeriotor.beyondtheveil.capability.PlayerDataProvider;
+import com.valeriotor.beyondtheveil.client.ClientUtil;
 import com.valeriotor.beyondtheveil.client.gui.elements.DialogueOptions;
 import com.valeriotor.beyondtheveil.container.dialogue.DrownedDialogueMenu;
 import com.valeriotor.beyondtheveil.dialogue.DialogueBranch;
 import com.valeriotor.beyondtheveil.networking.Messages;
 import com.valeriotor.beyondtheveil.networking.SendDialogueOptionToServerPacket;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -89,6 +91,7 @@ public class DrownedDialogueGui extends AbstractContainerScreen<DrownedDialogueM
 
     @Override
     protected void containerTick() {
+        ClientUtil.stopMusic();
         if (fadeOutTicks >= 0) {
             if (fadeOutTicks == 0) {
                 fadeInTicks = 30;

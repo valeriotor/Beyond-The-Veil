@@ -137,7 +137,7 @@ public class ClientData {
             }*/
             if (ticksInCycle % 200 == 0) {
                 int soundIndex = (int) archeCycleTicksToSoundIndex(ticksInCycle);
-                if(soundIndex < BTVSounds.CURRENTS_LIST.size()) {
+                if (soundIndex < BTVSounds.CURRENTS_LIST.size()) {
                     boolean slowStart = newestCurrentSoundInstance == null && soundIndex > 0;
                     //CurrentSoundInstance old = newestCurrentSoundInstance;
                     newestCurrentSoundInstance = new CurrentSoundInstance(BTVSounds.CURRENTS_LIST.get(soundIndex).get(), slowStart, soundIndex);
@@ -152,7 +152,7 @@ public class ClientData {
     }
 
     public void tick(TickEvent.ClientTickEvent event) {
-        if(!Minecraft.getInstance().isPaused()) {
+        if (!Minecraft.getInstance().isPaused()) {
             if (contactTimer > 0) {
                 if (contactFogLevel < 200) {
                     contactFogLevel++;
@@ -230,6 +230,10 @@ public class ClientData {
             }
             knockedOutVillagerIds.replaceAll((id, counter) -> new Tuple<>(counter.getA() - 1, counter.getB()));
             knockedOutVillagerIds.entrySet().removeIf(e -> e.getValue().getA() <= 0);
+
+            if (contactFogLevel > 0) {
+                ClientUtil.stopMusic();
+            }
         }
     }
 

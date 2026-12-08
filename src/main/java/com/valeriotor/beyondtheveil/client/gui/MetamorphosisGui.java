@@ -2,6 +2,7 @@ package com.valeriotor.beyondtheveil.client.gui;
 
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.valeriotor.beyondtheveil.client.ClientUtil;
 import com.valeriotor.beyondtheveil.client.event.RenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -21,6 +22,7 @@ public class MetamorphosisGui extends Screen {
 
     @Override
     public void tick() {
+        ClientUtil.stopMusic();
         counter++;
         if (counter >= WAIT_TICKS + FADE_TICKS * 2 + TRANSFORMATION_TICKS) {
             onClose();

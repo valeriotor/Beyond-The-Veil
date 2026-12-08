@@ -134,6 +134,7 @@ public class ClientMethods {
 
     public static void blackScreen(int duration, SoundEvent sound) {
         RenderEvents.setBlackScreenDuration(duration);
+        ClientUtil.stopMusic();
         if (sound != null && Minecraft.getInstance().player != null) {
             Minecraft.getInstance().player.playSound(sound, 1, 1);
         }

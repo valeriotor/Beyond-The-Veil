@@ -1,6 +1,7 @@
 package com.valeriotor.beyondtheveil.client.gui;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.valeriotor.beyondtheveil.client.ClientUtil;
 import com.valeriotor.beyondtheveil.lib.BTVSounds;
 import com.valeriotor.beyondtheveil.networking.GenericToServerPacket;
 import com.valeriotor.beyondtheveil.networking.Messages;
@@ -41,6 +42,7 @@ public class DagonCommunionGui extends Screen {
 
     @Override
     public void tick() {
+        ClientUtil.stopMusic();
         if (counter % (20 * 31) == 0) {
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BTVSounds.DAGON_TENSION.get(), 1));
         }
