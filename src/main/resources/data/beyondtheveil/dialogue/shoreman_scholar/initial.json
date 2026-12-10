@@ -101,7 +101,7 @@
           "branchLength": 1,
           "endingNodeID": "dream",
           "unlockedData": [],
-          "mustHaveData": [],
+          "mustHaveData": ["thebeginning"],
           "mustNotHaveData": [],
           "endsDialogue": false
         },

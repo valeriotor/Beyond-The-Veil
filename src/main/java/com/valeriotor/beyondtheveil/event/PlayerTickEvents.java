@@ -11,13 +11,11 @@ import com.valeriotor.beyondtheveil.capability.util.PlayerTimerData;
 import com.valeriotor.beyondtheveil.capability.util.PlayerTimerDataProvider;
 import com.valeriotor.beyondtheveil.client.util.CrossSyncHolder;
 import com.valeriotor.beyondtheveil.container.dialogue.DoubleDialogueMenu;
-import com.valeriotor.beyondtheveil.container.dialogue.EntityDialogueMenu;
 import com.valeriotor.beyondtheveil.dialogue.DialogueRegistry;
 import com.valeriotor.beyondtheveil.dialogue.DialogueType;
 import com.valeriotor.beyondtheveil.dreaming.Memory;
 import com.valeriotor.beyondtheveil.dreaming.dreams.Reminiscence;
 import com.valeriotor.beyondtheveil.dreaming.dreams.ReminiscenceWaypoint;
-import com.valeriotor.beyondtheveil.entity.BloodCultistEntity;
 import com.valeriotor.beyondtheveil.entity.CanoeEntity;
 import com.valeriotor.beyondtheveil.entity.NautilusEntity;
 import com.valeriotor.beyondtheveil.entity.SurgeonEntity;
@@ -44,7 +42,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -159,7 +156,7 @@ public class PlayerTickEvents {
             String currentWeeperDialogue = dialogueData.getDialogue(DialogueType.WEEPER).getID();
             if (DataUtil.getBoolean(p, PlayerDataLib.slew_keeper.name()) && !DataUtil.getBoolean(p, PlayerDataLib.weeper_arche.name()) && bindingData != null && bindingData.getBinding() != Binding.ARCHE && currentWeeperDialogue.equals("fletum")) {
                 dialogueData.setDialogue(DialogueType.WEEPER, DialogueRegistry.getTemplate(DialogueType.WEEPER, "arche_binding"));
-            } else if (DataUtil.getBoolean(p, PlayerDataLib.ghost_weed_seeds.name()) && !DataUtil.getBoolean(p, PlayerDataLib.weeper_plant_dream.name())) {
+            } else if (DataUtil.getBoolean(p, PlayerDataLib.ghost_weed_seeds.name()) && !DataUtil.getBoolean(p, PlayerDataLib.weeper_plant_dream.name()) && currentWeeperDialogue.equals("fletum")) {
                 dialogueData.setDialogue(DialogueType.WEEPER, DialogueRegistry.getTemplate(DialogueType.WEEPER, "plant_dream"));
             }
         }

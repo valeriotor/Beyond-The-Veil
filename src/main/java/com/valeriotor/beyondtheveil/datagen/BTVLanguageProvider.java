@@ -315,7 +315,7 @@ public class BTVLanguageProvider extends LanguageProvider {
         add(JAR_LARGE.get(), "Jar (Large)");
         add(JAR_MEDIUM.get(), "Jar (Medium)");
         add(JAR_SMALL.get(), "Jar (Small)");
-        add(FLASK_ITEM.get(), "Flask (Items)");
+        add(FLASK_ITEM.get(), "Jar (Items)");
         add(DAMP_STONE.get(), "Damp Stone");
         add(DAMP_MOSSY_STONE.get(), "Damp Mossy Stone");
         add(ALGAE_BLOCK.get(), "Algae");
@@ -3062,7 +3062,7 @@ public class BTVLanguageProvider extends LanguageProvider {
         add("gui.journal.overview.weepers.text", "Weepers have an intrinsic capacity of 15, and may thus be used as abominations. However, their capacity cannot be increased further.");
 
         add("gui.journal.tools.forceps.title", "Forceps");
-        add("gui.journal.tools.forceps.text", "A tool necessary for insertions. Can pick up a (single) item when used on a flask containing a solid ingredient.\\nForceps with an item inside may be applied on an incised patient on a surgery bed.");
+        add("gui.journal.tools.forceps.text", "A tool necessary for insertions. Can pick up a (single) item when used on a jar containing a solid ingredient.\\nForceps with an item inside may be applied on an incised patient on a surgery bed.");
 
         add("gui.journal.tools.scalpel.title", "Scalpel");
         add("gui.journal.tools.scalpel.text", "A tool necessary for incisions. Can be used on the surgery bed.\\nSharp and painful, yet very precise. Killing enemies with such an instrument may allow for some body parts to be salvaged.");
@@ -3093,7 +3093,7 @@ public class BTVLanguageProvider extends LanguageProvider {
         add("gui.journal.tools.alembics.text", "A device used to concoct various types of fluids. The first and leftmost alembic as well as the third one can store input fluids used in crafting. The second, small one can accept input items.\\nA fluid flask must be {§nplaced§r}[caption:right_click] to accept the output. If the input fluid, item and second fluid make for a valid recipe, the flask will slowly start getting filled. It may then be {§npicked up§r}[caption:shift_right_click].\\nA given input item may be sufficient for a certain amount of output fluid. For example, a honeycomb will be enough for 60 mB of sedative, while consuming 60 mB of water in both input alembics.");
 
         add("gui.journal.tools.flask_shelf.title", "Flask Shelf");
-        add("gui.journal.tools.flask_shelf.text", "A set of shelves where fluid and item flasks may be placed in a more compact manner. Any such flasks may then be interacted with normally, as if they were on the ground, or broken by striking them.");
+        add("gui.journal.tools.flask_shelf.text", "A set of shelves where fluid and item flasks and jars may be placed in a more compact manner. Any such flasks may then be interacted with normally, as if they were on the ground, or broken by striking them.");
 
         add("gui.journal.tools.surgery_bed.title", "Surgery Bed");
         add("gui.journal.tools.surgery_bed.text", "This is where surgical operations on the chest and back are performed.");

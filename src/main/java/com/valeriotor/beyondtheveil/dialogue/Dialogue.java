@@ -8,6 +8,7 @@ import com.valeriotor.beyondtheveil.capability.crossync.CrossSyncDataProvider;
 import com.valeriotor.beyondtheveil.capability.util.LetterData;
 import com.valeriotor.beyondtheveil.capability.util.LetterDataProvider;
 import com.valeriotor.beyondtheveil.container.dialogue.EntityDialogueMenu;
+import com.valeriotor.beyondtheveil.dreaming.Memory;
 import com.valeriotor.beyondtheveil.entity.BloodCultistEntity;
 import com.valeriotor.beyondtheveil.entity.CrawlerEntity;
 import com.valeriotor.beyondtheveil.lib.PlayerDataLib;
@@ -49,6 +50,9 @@ public class Dialogue {
                 currentBranch = template.getNodeByID(currentBranch.getEndingNodeID()).getDialogueOptions(player, data, template).get(index);
                 indexInBranch = 0;
                 currentBranch.getUnlockedData().forEach(s -> unlockDataFromDialogue(player, s));
+                if (template.getType() == DialogueType.BLACK_MIRROR && Objects.equals(template.getID(), "initial2") && Objects.equals(currentBranch.getEndingNodeID(), "confirm")) {
+                    DataUtil.setStringOnServerAndSync(player, "greatest_fear", currentBranch.getBranchID(), false);
+                }
                 otherDialogueEffects(player, menu);
             }
             if (currentBranch.endsDialogue() && indexInBranch >= currentBranch.getLength()) {
@@ -74,8 +78,9 @@ public class Dialogue {
 
     private static void unlockDataFromDialogue(ServerPlayer player, String s) {
         DataUtil.setBooleanOnServerAndSync(player, s, true, false);
-        if ("spoke_keeper".equals(s) && DataUtil.getBoolean(player, "reminisced_darkness")) {
+        if (PlayerDataLib.spoke_keeper.name().equals(s) && DataUtil.getBoolean(player, "reminisced_darkness")) {
             DataUtil.setBooleanOnServerAndSync(player, PlayerDataLib.unlocked_hamlet.name(), true, false);
+            DataUtil.getMemoryStatus(player, Memory.DARKNESS).increaseTo(2, Memory.Target.BASE, false);
         }
         if (Objects.equals(s, PlayerDataLib.rationalized.name())) {
             DialogueData.for_(player).setDialogue(DialogueType.BLACK_MIRROR, DialogueRegistry.getTemplate(DialogueType.BLACK_MIRROR, "rationalize3"));

@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Function;
@@ -56,6 +55,7 @@ public enum PlayerDataLib {
     drank_dream,
     held_dream,
     slept_in_chamber,
+    spoke_dweller,
     spoke_keeper,
     slew_keeper,
     slew_keeper2,

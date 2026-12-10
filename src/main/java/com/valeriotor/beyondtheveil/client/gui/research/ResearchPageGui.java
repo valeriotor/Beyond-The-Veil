@@ -238,12 +238,16 @@ public class ResearchPageGui extends Screen {
             String[] reqs = status.res.getStages()[this.status.getStage()].getRequirements();
             if (reqs != null) {
                 boolean prevUnlocked = true;
+                boolean darknessQuest = status.res.getKey().equals("DARKNESS");
                 for (String req : reqs) {
                     if (!DataUtil.getBoolean(getMinecraft().player, req)) {
-                        if (prevUnlocked) {
+                        if (prevUnlocked || darknessQuest) {
                             MutableComponent requirement = Component.translatable("research." + req + ".text");
                             //this.reqText = minecraft.font.split(requirement, arrowXOffset * 2 - ARROW_WIDTH * 2);
                             this.reqText = minecraft.font.split(requirement, 250);
+                            if (darknessQuest) {
+                                break;
+                            }
                         }
                         //break;
                         prevUnlocked = false;

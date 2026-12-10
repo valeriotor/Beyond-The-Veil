@@ -78,6 +78,7 @@
           "id" : "recorded",
           "branchLength" : 0,
           "endingNodeID" : "end",
+          "mustHaveData": ["thebeginning"],
           "endsDialogue" : true
         }
       ]

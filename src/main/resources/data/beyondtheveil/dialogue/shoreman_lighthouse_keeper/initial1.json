@@ -17,7 +17,7 @@
           "id": "do",
           "branchLength": 0,
           "endingNodeID": "end",
-          "unlockedData": [],
+          "unlockedData": ["spoke_keeper"],
           "mustHaveData": [],
           "mustNotHaveData": [],
           "endsDialogue": true
@@ -26,7 +26,7 @@
           "id": "i",
           "branchLength": 0,
           "endingNodeID": "end",
-          "unlockedData": [],
+          "unlockedData": ["spoke_keeper"],
           "mustHaveData": [],
           "mustNotHaveData": [],
           "endsDialogue": true

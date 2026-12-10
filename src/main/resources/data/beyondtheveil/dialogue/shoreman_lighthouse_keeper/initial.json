@@ -18,6 +18,7 @@
         {
           "id" : "hard_to_believe",
           "branchLength" : 1,
+          "mustHaveData": ["thebeginning"],
           "endingNodeID" : "dream"
         }
       ]

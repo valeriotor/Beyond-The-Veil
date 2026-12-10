@@ -5,9 +5,9 @@ issueTrackerURL="https://github.com/valeriotor/Beyond-The-Veil/issues"
 
 [[mods]]
 modId="beyondtheveil"
-version="${file.jarVersion}"
+version="1.0.0"
 displayName="Beyond The Veil"
-logoFile="examplemod.png"
+logoFile="assets/beyondtheveil/textures/logo.png"
 #credits="Azanor, for Baubles. The creators on FreeSound.org (listed in the sounds folder under CREDITS). The people on the forge forums for asking and answering questions." #optional
 authors="valeriotor"
 description='''

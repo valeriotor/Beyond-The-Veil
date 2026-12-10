@@ -349,6 +349,6 @@
     }
   },
   "type": "black_mirror",
-  "dialogueUnlocks": ["shoreman_lighthouse_keeper:thank_you"],
+  "dialogueUnlocks": ["shoreman_lighthouse_keeper:thank_you", "black_mirror:after_weep"],
   "dataUnlocks": ["mirror_wept"]
 }
